@@ -1,0 +1,55 @@
+# NicheOracle Official Training, Validation, Inference & Evaluation Configuration
+# Default reference benchmark: SubQ Full-Pool Basic (Visium HD 16 um, merged NTC pool, Figure 2 & Table 1).
+
+dataset:
+  name: SubQ_full_pool_basic
+  platform: Visium HD (16 um bin, SPAC-seq)
+  folds: [subQ-1, subQ-2, subQ-3, subQ-4, subQ-5]
+  n_genes: 5000
+  n_neighbor_types: 15
+  pixel_um: 16.0
+
+paths:
+  paired_dir: data/paired
+  go_priors_dir: data/go_priors
+  vae_dir: data/vae
+  spatial_annotations_dir: data/spatial_annotations
+  eval_contract_dir: data/eval_contract
+  native_dir: native
+  official_checkpoint: checkpoints/subQ-1_to_5_best.pt
+  output_dir: outputs
+  # Per-slice expression.npy directory; set via env NICHEORACLE_EXPR_ROOT or --expr-root
+  expression_root: data/expression
+
+spatial_qsgf:
+  physical_floor_um: [30.0, 90.0, 240.0]
+  ring_caps: [16, 16, 32]
+  exposure_mode: clean_raw   # 3 * T + 3 = 48 dims (T=15 cell types)
+  rbf_width: 0.65
+
+model:
+  latent_dim: 64
+  go_dim: 256
+  guide_hidden: 64
+  guide_dim: 32
+  ode_steps: 20
+
+training:
+  seed: 23
+  batch_size: 256
+  weight_decay: 1.0e-6
+  grad_clip: 10.0
+  fm:
+    epochs: 50
+    lr: 1.0e-3
+  joint:
+    epochs: 20
+    flow_lr: 1.0e-4
+    decoder_lr: 1.0e-5
+    rec_weight: 0.1
+
+evaluation:
+  min_unit_positions: 20
+  min_pathways: 50
+  gsea_seed: 20261113
+  gsea_permutations: 1000

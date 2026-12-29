@@ -1,0 +1,34 @@
+dataset: SP
+platform: Stereo-seq cellbin
+slices: [Chip2]
+n_genes: 5000
+latent_dim: 64
+perturbation:
+  go_dims: [256, 64, 32]
+  id_residual: true
+spatial:
+  architecture: qsgf
+  physical_floor_um: [30.0, 90.0, 240.0]
+  ring_caps: [16, 16, 32]
+  sampling: sqrt_stratified_angular
+  horvitz_thompson: true
+  exposure_field: clean_raw  # 3*T + 3 dims
+pairing:
+  alpha: 0.05
+  beta: 0.25
+  length_um: 500
+  tau: 0.2
+  top_k: 10
+training:
+  seed: 23
+  batch_size: 256
+  fm: {epochs: 50, lr: 0.001}
+  joint: {epochs: 20, lr: 0.0001, decoder_lr: 0.00001}
+evaluation:
+  grid: [4, 4]
+  min_positions: 5
+receiver_analysis:
+  radius_um: 100
+  spatial_block_um: 500
+  spatial_buffer_um: 100
+  n_folds: 5

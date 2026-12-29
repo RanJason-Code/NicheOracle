@@ -1,0 +1,23 @@
+panel	method	mean_rank	rank
+Unseen targets (M, SP, SubQ)	NicheOracle	1.1839094650205761	1
+Unseen targets (M, SP, SubQ)	biolord_official	2.3902057613168726	2
+Unseen targets (M, SP, SubQ)	perturbnet	2.6940946502057614	3
+Unseen targets (M, SP, SubQ)	gears	3.73179012345679	4
+Unseen targets (M, SP)	NicheOracle	1.2447530864197531	1
+Unseen targets (M, SP)	biolord_official	2.469753086419753	2
+Unseen targets (M, SP)	perturbnet	2.59891975308642	3
+Unseen targets (M, SP)	gears	3.6865740740740742	4
+Unseen cell types (M003)	NicheOracle	1.6965517241379309	1
+Unseen cell types (M003)	biolord_official	2.7751724137931033	2
+Unseen cell types (M003)	perturbnet	3.029770114942529	3
+Unseen cell types (M003)	scgen	3.5485057471264367	4
+Unseen cell types (M003)	concert	4.215402298850575	5
+Unseen cell types (M003)	gears	6.339655172413793	6
+Unseen cell types (M003)	scdfm	6.394942528735632	7
+Unseen niches (SubQ)	NicheOracle	1.8466666666666667	1
+Unseen niches (SubQ)	biolord_official	2.1666666666666665	2
+Unseen niches (SubQ)	scgen	3.0733333333333333	3
+Unseen niches (SubQ)	concert	4.1466666666666665	4
+Unseen niches (SubQ)	perturbnet	4.48	5
+Unseen niches (SubQ)	scdfm	6.033333333333333	6
+Unseen niches (SubQ)	gears	6.14	7

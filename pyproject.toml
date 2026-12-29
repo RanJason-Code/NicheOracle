@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nicheoracle"
+version = "0.1.0"
+description = "NicheOracle: multiscale spatial-context-informed conditional flow matching for predicting genetic perturbation responses in intact tissues"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+readme = "README.md"
+keywords = [
+    "spatial-transcriptomics",
+    "perturbation",
+    "virtual-cell",
+    "flow-matching",
+    "single-cell",
+    "CRISPR",
+    "microenvironment",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+dependencies = [
+    "torch>=2.1",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "pyyaml>=6.0",
+    "tqdm>=4.65",
+]
+
+[project.urls]
+Homepage = "https://github.com/RanJason-Code/NicheOracle"
+Repository = "https://github.com/RanJason-Code/NicheOracle"
+Issues = "https://github.com/RanJason-Code/NicheOracle/issues"
+
+[project.optional-dependencies]
+anndata = ["anndata>=0.10", "scanpy>=1.10", "pyarrow>=14.0"]
+scvi = ["scvi-tools>=1.2", "lightning>=2.1"]
+dev = ["pytest>=8.0", "build", "twine"]
+all = ["nicheoracle[anndata,scvi,dev]"]
+
+[project.scripts]
+nicheoracle = "nicheoracle.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

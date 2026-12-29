@@ -1,0 +1,32 @@
+dataset: SubQ
+platform: Visium HD
+resolution_um: 16
+slices: [subQ-1, subQ-2, subQ-3, subQ-4, subQ-5]
+n_genes: 5000
+latent_dim: 64
+n_cell_types: 15
+perturbation:
+  go_dims: [256, 64, 32]
+  id_residual: true
+spatial:
+  architecture: qsgf
+  physical_floor_um: [30.0, 90.0, 240.0]
+  ring_caps: [16, 16, 32]
+  sampling: sqrt_stratified_angular
+  horvitz_thompson: true
+  exposure_field: clean_raw  # 3*T + 3 = 48 dims
+pairing:
+  alpha: 0.05
+  beta: 0.25
+  length_um: 500
+  tau: 0.2
+  top_k: 10
+  control_pool_mode: full_pool  # also supports isolated Pool A / Pool B sensitivity protocol
+training:
+  seed: 23
+  batch_size: 256
+  fm: {epochs: 50, lr: 0.001}
+  joint: {epochs: 20, lr: 0.0001, decoder_lr: 0.00001}
+evaluation:
+  grid: [6, 6]
+  min_positions: 20

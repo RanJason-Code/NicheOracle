@@ -1,0 +1,35 @@
+dataset: PM
+platform: Visium spot
+n_sections: 4
+n_evaluation_slices: 2
+slices: [GSM5808054, GSM5808055, GSM5808056, GSM5808057]
+evaluation_slices: [GSM5808055, GSM5808057]
+n_genes: 1053
+latent_dim: 64
+neighbor_types: [normal, tumor]
+n_cell_types: 2
+perturbation:
+  go_dims: [234, 32]
+  id_residual: true
+spatial:
+  architecture: qsgf
+  physical_floor_um: [30.0, 90.0, 240.0]
+  ring_caps: [16, 16, 32]
+  sampling: sqrt_stratified_angular
+  horvitz_thompson: true
+  exposure_field: clean_raw  # 3*T + 3 = 9 dims
+pairing:
+  alpha: 0.05
+  beta: 0.25
+  length_um: 500
+  tau: 0.2
+  top_k: 10
+training:
+  seed: 23
+  batch_size: 32
+  fm: {epochs: 50, lr: 0.001}
+  joint: {epochs: 20, lr: 0.0001, decoder_lr: 0.00001}
+evaluation:
+  grid: null
+  min_positions: 5
+  unique_pathway_sets: 64

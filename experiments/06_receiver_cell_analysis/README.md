@@ -1,0 +1,3 @@
+# Receiver-cell analysis
+
+Both Figure 5 entries take a prepared Chip2 hippocampus NPZ with frozen receiver `features`, `reference` and `observed` expression, a fold-by-row `folds` array containing `train`, `validation` and `test` assignments and the six `penalties` used for the ridge readout. The substitution script reads an additional `substituted_features` array in the same row order. Prepare this array with guide exposure recomputed for the registered Lrrk2 or Srf source substitution, keeping the receivers, reference states, and spatial coordinates fixed. The runner fits each fold on its native training features, picks the ridge penalty on validation rows and reports held-out native and substitution predictions.
